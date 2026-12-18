@@ -1,11 +1,11 @@
-= CLI Tools Catalog SDL Conventions
+= CLI Tools Catalog KDL Conventions
 :description: How to write install methods. Format and runtime are columns, not extra path segments.
 
 Write this so someone with no background can follow.
 
 == What do I need?
 
-The file `catalog/tools.sdl`. After you edit it, run `pnpm exec node scripts/compile-sdl.mjs` and commit both `.sdl` and `.json`.
+The file `catalog/tools.kdl`. After you edit it, run `pnpm exec node scripts/compile-kdl.mjs` and commit both `.kdl` and `.json`.
 
 == Top-level block
 

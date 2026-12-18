@@ -65,19 +65,19 @@ link:#readme-top[back to top]
 
 [source]
 ----
-catalog/tools.sdl       # Source of truth (author here)
+catalog/tools.kdl       # Source of truth (author here)
 catalog/tools.json      # Compiled artifact (commit after compile)
 contexts/               # Context inheritance (mirrors filesystem rules layout)
-scripts/compile-sdl.mjs # SDL → JSON
-docs/SDL-CONVENTIONS.adoc
+scripts/compile-kdl.mjs # KDL → JSON
+docs/KDL-CONVENTIONS.adoc
 ----
 
 == Usage
 
 === Edit workflow
 
-1. Change `catalog/tools.sdl` or add tools under `catalog/tools/`.
-2. Run `pnpm exec node scripts/compile-sdl.mjs` and commit both `.sdl` and `.json`.
+1. Change `catalog/tools.kdl` or add tools under `catalog/tools/`.
+2. Run `pnpm exec node scripts/compile-kdl.mjs` and commit both `.kdl` and `.json`.
 3. DevCentr desktop pulls via `git` (Settings → CLI tools definitions repo URL).
 4. Install scripts run **interactively**; DevCentr records stdout/stderr under `~/.dev-center/install-audit/`.
 

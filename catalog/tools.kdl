@@ -1,218 +1,211 @@
-// CLI tool install catalog — source of truth for DevCentr and equivalence-engine --domain cli.
-// Compiled to catalog/tools.json via scripts/compile-sdl.mjs
-
 cliToolsCatalog {
     version 1
-
     meta {
         id "dev-centr/equivalence-rules-cli"
-        defaultBranch "main"
-        catalogFile "catalog/tools.sdl"
-        equivalenceDomain "cli"
+        defaultBranch main
+        catalogFile "catalog/tools.kdl"
+        equivalenceDomain cli
     }
-
     contexts {
         context {
             id "windows/winget"
             label "Windows (winget)"
-            family "windows"
-            packageManager "winget"
-            format "winget"
-            mutable true
+            family windows
+            packageManager winget
+            format winget
+            mutable #true
             detect "where winget"
         }
         context {
             id "windows/scoop"
             label "Windows (Scoop)"
-            family "windows"
-            packageManager "scoop"
-            format "scoop"
-            mutable true
+            family windows
+            packageManager scoop
+            format scoop
+            mutable #true
             detect "where scoop"
         }
         context {
             id "windows/choco"
             label "Windows (Chocolatey)"
-            family "windows"
-            packageManager "choco"
-            format "choco"
-            mutable true
+            family windows
+            packageManager choco
+            format choco
+            mutable #true
             detect "where choco"
         }
         context {
             id "macos/homebrew"
             label "macOS (Homebrew)"
-            family "macos"
-            packageManager "homebrew"
-            format "brew"
-            mutable true
+            family macos
+            packageManager homebrew
+            format brew
+            mutable #true
             detect "which brew"
         }
         context {
             id "macos/nix/default"
             label "macOS (Nix)"
-            family "macos"
-            packageManager "nix"
-            format "nix"
-            mutable false
+            family macos
+            packageManager nix
+            format nix
+            mutable #false
             detect "which nix"
         }
         context {
             id "linux/debian/default"
             label "Debian/Ubuntu (apt)"
-            family "linux"
-            packageManager "apt"
-            format "deb"
-            mutable true
+            family linux
+            packageManager apt
+            format deb
+            mutable #true
             detect "which apt-get"
         }
         context {
             id "linux/ubuntu/default"
             label "Ubuntu (apt)"
-            family "linux"
-            packageManager "apt"
-            format "deb"
-            mutable true
+            family linux
+            packageManager apt
+            format deb
+            mutable #true
             inherits "linux/debian/default"
         }
         context {
             id "linux/fedora/default"
             label "Fedora/RHEL (dnf)"
-            family "linux"
-            packageManager "dnf"
-            format "rpm"
-            mutable true
+            family linux
+            packageManager dnf
+            format rpm
+            mutable #true
             detect "which dnf"
         }
         context {
             id "linux/arch/default"
             label "Arch Linux (pacman)"
-            family "linux"
-            packageManager "pacman"
-            format "pacman"
-            mutable true
+            family linux
+            packageManager pacman
+            format pacman
+            mutable #true
             detect "which pacman"
         }
         context {
             id "linux/alpine/default"
             label "Alpine (apk)"
-            family "linux"
-            packageManager "apk"
-            format "apk"
-            mutable true
+            family linux
+            packageManager apk
+            format apk
+            mutable #true
             detect "which apk"
         }
         context {
             id "linux/nix/default"
             label "Linux (Nix)"
-            family "linux"
-            packageManager "nix"
-            format "nix"
-            mutable false
+            family linux
+            packageManager nix
+            format nix
+            mutable #false
             detect "which nix"
         }
         context {
             id "linux/guix/default"
             label "GNU Guix"
-            family "linux"
-            packageManager "guix"
-            format "guix"
-            mutable false
+            family linux
+            packageManager guix
+            format guix
+            mutable #false
             detect "which guix"
         }
         context {
             id "linux/homebrew"
             label "Linux (Homebrew)"
-            family "linux"
-            packageManager "homebrew"
-            format "brew"
-            mutable true
+            family linux
+            packageManager homebrew
+            format brew
+            mutable #true
             detect "which brew"
         }
         context {
             id "default/npm-global"
             label "Node.js (npm global)"
-            family "cross"
-            packageManager "npm"
-            format "npm"
-            mutable true
+            family cross
+            packageManager npm
+            format npm
+            mutable #true
             detect "which npm"
         }
         context {
             id "default/pnpm-dlx"
             label "Node.js (pnpm dlx one-shot)"
-            family "cross"
-            packageManager "pnpm"
-            format "pnpm"
-            mutable true
+            family cross
+            packageManager pnpm
+            format pnpm
+            mutable #true
             detect "which pnpm"
         }
         context {
             id "default/curl-script"
             label "Official install script (curl)"
-            family "cross"
-            packageManager "script"
-            format "script"
-            mutable true
+            family cross
+            packageManager script
+            format script
+            mutable #true
         }
         context {
             id "default/git-clone"
             label "Git clone into CODE_ROOT hive"
-            family "cross"
-            packageManager "git"
-            format "script"
-            mutable true
+            family cross
+            packageManager git
+            format script
+            mutable #true
             detect "which git"
         }
         context {
             id "windows/pwsh-script"
             label "Windows (PowerShell script)"
-            family "windows"
-            packageManager "script"
-            format "script"
-            mutable true
+            family windows
+            packageManager script
+            format script
+            mutable #true
             detect "where pwsh"
         }
         context {
             id "macos/curl-script"
             label "macOS (curl script)"
-            family "macos"
-            packageManager "script"
-            format "script"
-            mutable true
+            family macos
+            packageManager script
+            format script
+            mutable #true
         }
         context {
             id "linux/curl-script"
             label "Linux (curl script)"
-            family "linux"
-            packageManager "script"
-            format "script"
-            mutable true
+            family linux
+            packageManager script
+            format script
+            mutable #true
         }
     }
-
     tools {
-        // ── Databases & BaaS ──────────────────────────────────────────────
         tool {
-            id "turso"
+            id turso
             name "Turso CLI"
             description "Edge SQLite platform CLI for Turso databases and libSQL."
-            categories "database" "backend" "edge"
+            categories database backend edge
             homepage "https://turso.tech"
             docs "https://docs.turso.tech/cli"
             verifyCommand "turso --version"
-            launchCommand "turso"
+            launchCommand turso
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#turso-cli"
-                    mutable false
+                    mutable #false
                     auditNote "Immutable Nix profile install for turso-cli."
                 }
                 method {
                     context "macos/nix/default"
                     command "nix profile install nixpkgs#turso-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "windows/winget"
@@ -230,21 +223,20 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -sSfL https://get.turso.tech/install.sh | bash"
-                    fallback true
+                    fallback #true
                     auditNote "Official Turso install script."
                 }
             }
         }
-
         tool {
-            id "convex"
+            id convex
             name "Convex CLI"
             description "Backend-as-a-service CLI for Convex projects."
-            categories "backend" "database" "serverless"
+            categories backend database serverless
             homepage "https://www.convex.dev"
             docs "https://docs.convex.dev/cli"
             verifyCommand "npx convex --version"
-            launchCommand "convex"
+            launchCommand convex
             install {
                 method {
                     context "default/npm-global"
@@ -258,31 +250,30 @@ cliToolsCatalog {
                 method {
                     context "macos/homebrew"
                     command "npm install -g convex"
-                    fallback true
+                    fallback #true
                     auditNote "Convex via npm; no native brew formula."
                 }
             }
         }
-
         tool {
-            id "supabase"
+            id supabase
             name "Supabase CLI"
             description "Local development and management CLI for Supabase."
-            categories "database" "backend" "serverless"
+            categories database backend serverless
             homepage "https://supabase.com"
             docs "https://supabase.com/docs/guides/cli"
             verifyCommand "supabase --version"
-            launchCommand "supabase"
+            launchCommand supabase
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#supabase-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
                     command "nix profile install nixpkgs#supabase-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "windows/scoop"
@@ -295,31 +286,29 @@ cliToolsCatalog {
                 method {
                     context "default/npm-global"
                     command "npm install -g supabase"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
-        // ── Deploy & hosting ──────────────────────────────────────────────
         tool {
-            id "vercel"
+            id vercel
             name "Vercel CLI"
             description "Deploy and manage Vercel projects from the terminal."
-            categories "deployment" "frontend" "hosting"
+            categories deployment frontend hosting
             homepage "https://vercel.com"
             docs "https://vercel.com/docs/cli"
             verifyCommand "vercel --version"
-            launchCommand "vercel"
+            launchCommand vercel
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#vercel-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
                     command "nix profile install nixpkgs#vercel-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "default/npm-global"
@@ -331,21 +320,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "netlify"
+            id netlify
             name "Netlify CLI"
             description "Build, deploy, and manage Netlify sites."
-            categories "deployment" "frontend" "hosting"
+            categories deployment frontend hosting
             homepage "https://www.netlify.com"
             docs "https://docs.netlify.com/cli/get-started/"
             verifyCommand "netlify --version"
-            launchCommand "netlify"
+            launchCommand netlify
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#netlify-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "default/npm-global"
@@ -353,21 +341,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "flyctl"
+            id flyctl
             name "Fly.io CLI"
             description "Deploy and manage applications on Fly.io."
-            categories "deployment" "backend" "hosting"
+            categories deployment backend hosting
             homepage "https://fly.io"
             docs "https://fly.io/docs/flyctl/"
             verifyCommand "fly version"
-            launchCommand "fly"
+            launchCommand fly
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#flyctl"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -380,20 +367,19 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -L https://fly.io/install.sh | sh"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "railway"
+            id railway
             name "Railway CLI"
             description "Deploy and manage Railway projects."
-            categories "deployment" "hosting"
+            categories deployment hosting
             homepage "https://railway.app"
             docs "https://docs.railway.com/develop/cli"
             verifyCommand "railway --version"
-            launchCommand "railway"
+            launchCommand railway
             install {
                 method {
                     context "default/npm-global"
@@ -405,16 +391,15 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "wrangler"
+            id wrangler
             name "Wrangler (Cloudflare)"
             description "Cloudflare Workers and Pages CLI."
-            categories "deployment" "edge" "serverless"
+            categories deployment edge serverless
             homepage "https://developers.cloudflare.com/workers/wrangler/"
             docs "https://developers.cloudflare.com/workers/wrangler/install-and-update/"
             verifyCommand "wrangler --version"
-            launchCommand "wrangler"
+            launchCommand wrangler
             install {
                 method {
                     context "default/npm-global"
@@ -422,27 +407,25 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── VCS & Git hosting ─────────────────────────────────────────────
         tool {
-            id "gh"
+            id gh
             name "GitHub CLI"
             description "Official GitHub command-line tool."
-            categories "vcs" "git" "devops"
+            categories vcs git devops
             homepage "https://cli.github.com"
             docs "https://cli.github.com/manual/"
             verifyCommand "gh --version"
-            launchCommand "gh"
+            launchCommand gh
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#gh"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
                     command "nix profile install nixpkgs#gh"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "windows/winget"
@@ -466,21 +449,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "glab"
+            id glab
             name "GitLab CLI"
             description "Official GitLab command-line tool."
-            categories "vcs" "git" "devops"
+            categories vcs git devops
             homepage "https://gitlab.com/gitlab-org/cli"
             docs "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/index.md"
             verifyCommand "glab --version"
-            launchCommand "glab"
+            launchCommand glab
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#glab"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -497,26 +479,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -s https://raw.githubusercontent.com/gitlab-org/cli/main/scripts/install.sh | sudo bash"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
-        // ── Cloud provider CLIs ───────────────────────────────────────────
         tool {
-            id "aws"
+            id aws
             name "AWS CLI v2"
             description "Amazon Web Services command-line interface."
-            categories "cloud" "devops" "backend"
+            categories cloud devops backend
             homepage "https://aws.amazon.com/cli/"
             docs "https://docs.aws.amazon.com/cli/"
             verifyCommand "aws --version"
-            launchCommand "aws"
+            launchCommand aws
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#awscli2"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -532,21 +512,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "gcloud"
+            id gcloud
             name "Google Cloud CLI"
             description "Google Cloud Platform command-line tool."
-            categories "cloud" "devops"
+            categories cloud devops
             homepage "https://cloud.google.com/sdk"
             docs "https://cloud.google.com/sdk/docs"
             verifyCommand "gcloud --version"
-            launchCommand "gcloud"
+            launchCommand gcloud
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#google-cloud-sdk"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -555,25 +534,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz && tar -xf google-cloud-cli-linux-x86_64.tar.gz && ./google-cloud-sdk/install.sh --quiet"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "az"
+            id az
             name "Azure CLI"
             description "Microsoft Azure command-line interface."
-            categories "cloud" "devops"
+            categories cloud devops
             homepage "https://learn.microsoft.com/cli/azure/"
             docs "https://learn.microsoft.com/cli/azure/"
             verifyCommand "az version"
-            launchCommand "az"
+            launchCommand az
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#azure-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "windows/winget"
@@ -589,21 +567,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "doctl"
+            id doctl
             name "DigitalOcean CLI"
             description "Manage DigitalOcean resources from the terminal."
-            categories "cloud" "devops"
+            categories cloud devops
             homepage "https://docs.digitalocean.com/reference/doctl/"
             docs "https://docs.digitalocean.com/reference/doctl/how-to/install/"
             verifyCommand "doctl version"
-            launchCommand "doctl"
+            launchCommand doctl
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#doctl"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -615,22 +592,20 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── Containers & orchestration ────────────────────────────────────
         tool {
-            id "docker"
+            id docker
             name "Docker CLI"
             description "Container build and run tooling (Docker Desktop or Engine)."
-            categories "containers" "devops"
+            categories containers devops
             homepage "https://www.docker.com"
             docs "https://docs.docker.com/engine/reference/commandline/cli/"
             verifyCommand "docker --version"
-            launchCommand "docker"
+            launchCommand docker
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#docker"
-                    mutable false
+                    mutable #false
                     auditNote "Nix docker CLI only; Docker daemon may need separate setup."
                 }
                 method {
@@ -647,21 +622,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "podman"
-            name "Podman"
+            id podman
+            name Podman
             description "Daemonless container engine compatible with Docker CLI."
-            categories "containers" "devops"
+            categories containers devops
             homepage "https://podman.io"
             docs "https://docs.podman.io"
             verifyCommand "podman --version"
-            launchCommand "podman"
+            launchCommand podman
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#podman"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -677,21 +651,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "kubectl"
-            name "kubectl"
+            id kubectl
+            name kubectl
             description "Kubernetes cluster command-line tool."
-            categories "kubernetes" "devops"
+            categories kubernetes devops
             homepage "https://kubernetes.io/docs/reference/kubectl/"
             docs "https://kubernetes.io/docs/tasks/tools/"
             verifyCommand "kubectl version --client"
-            launchCommand "kubectl"
+            launchCommand kubectl
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#kubectl"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -703,21 +676,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "helm"
-            name "Helm"
+            id helm
+            name Helm
             description "Kubernetes package manager."
-            categories "kubernetes" "devops"
+            categories kubernetes devops
             homepage "https://helm.sh"
             docs "https://helm.sh/docs/intro/install/"
             verifyCommand "helm version"
-            launchCommand "helm"
+            launchCommand helm
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#kubernetes-helm"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -726,26 +698,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
-        // ── IaC ───────────────────────────────────────────────────────────
         tool {
-            id "opentofu"
-            name "OpenTofu"
+            id opentofu
+            name OpenTofu
             description "Open-source Terraform-compatible infrastructure as code tool."
-            categories "iac" "devops" "cloud"
+            categories iac devops cloud
             homepage "https://opentofu.org"
             docs "https://opentofu.org/docs"
             verifyCommand "tofu version"
-            launchCommand "tofu"
+            launchCommand tofu
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#opentofu"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -758,21 +728,19 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -Lo /tmp/tofu_install.sh https://get.opentofu.org/install/opentofu.sh && sh /tmp/tofu_install.sh"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
-        // ── Language runtimes & package managers ──────────────────────────
         tool {
-            id "nix"
-            name "Nix"
+            id nix
+            name Nix
             description "Purely functional package manager for reproducible, immutable dev environments."
-            categories "package-manager" "immutable" "devops"
+            categories package-manager immutable devops
             homepage "https://nixos.org"
             docs "https://nixos.org/download.html"
             verifyCommand "nix --version"
-            launchCommand "nix"
+            launchCommand nix
             install {
                 method {
                     context "default/curl-script"
@@ -785,21 +753,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "mise"
-            name "mise"
+            id mise
+            name mise
             description "Polyglot runtime version manager (successor patterns to asdf)."
-            categories "version-manager" "toolchain"
+            categories version-manager toolchain
             homepage "https://mise.jdx.dev"
             docs "https://mise.jdx.dev/getting-started.html"
             verifyCommand "mise --version"
-            launchCommand "mise"
+            launchCommand mise
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#mise"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "default/curl-script"
@@ -815,21 +782,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "uv"
-            name "uv"
+            id uv
+            name uv
             description "Fast Python package and project manager."
-            categories "python" "package-manager"
+            categories python package-manager
             homepage "https://docs.astral.sh/uv/"
             docs "https://docs.astral.sh/uv/getting-started/installation/"
             verifyCommand "uv --version"
-            launchCommand "uv"
+            launchCommand uv
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#uv"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -842,25 +808,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -LsSf https://astral.sh/uv/install.sh | sh"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "deno"
-            name "Deno"
+            id deno
+            name Deno
             description "Secure JavaScript/TypeScript runtime."
-            categories "javascript" "runtime"
+            categories javascript runtime
             homepage "https://deno.com"
             docs "https://docs.deno.com/runtime/manual/tools/install"
             verifyCommand "deno --version"
-            launchCommand "deno"
+            launchCommand deno
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#deno"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -872,21 +837,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "bun"
-            name "Bun"
+            id bun
+            name Bun
             description "All-in-one JavaScript runtime, bundler, and package manager."
-            categories "javascript" "runtime" "package-manager"
+            categories javascript runtime package-manager
             homepage "https://bun.sh"
             docs "https://bun.sh/docs/installation"
             verifyCommand "bun --version"
-            launchCommand "bun"
+            launchCommand bun
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#bun"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "default/curl-script"
@@ -898,22 +862,20 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── Utilities ─────────────────────────────────────────────────────
         tool {
-            id "jq"
-            name "jq"
+            id jq
+            name jq
             description "Command-line JSON processor."
-            categories "utility" "data"
+            categories utility data
             homepage "https://jqlang.org"
             docs "https://jqlang.org/manual/"
             verifyCommand "jq --version"
-            launchCommand "jq"
+            launchCommand jq
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#jq"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -929,21 +891,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "httpie"
-            name "HTTPie"
+            id httpie
+            name HTTPie
             description "User-friendly HTTP client for the terminal."
-            categories "utility" "api" "frontend"
+            categories utility api frontend
             homepage "https://httpie.io"
             docs "https://httpie.io/docs/cli"
             verifyCommand "http --version"
-            launchCommand "http"
+            launchCommand http
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#httpie"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -952,20 +913,19 @@ cliToolsCatalog {
                 method {
                     context "default/pnpm-dlx"
                     command "pip install httpie"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "stripe"
+            id stripe
             name "Stripe CLI"
             description "Test webhooks and manage Stripe resources locally."
-            categories "payments" "backend" "api"
+            categories payments backend api
             homepage "https://stripe.com/docs/stripe-cli"
             docs "https://docs.stripe.com/stripe-cli"
             verifyCommand "stripe --version"
-            launchCommand "stripe"
+            launchCommand stripe
             install {
                 method {
                     context "macos/homebrew"
@@ -974,25 +934,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -s https://packages.stripe.dev/api/security/keypair/stripe-cli-gpg/public | gpg --dearmor | sudo tee /usr/share/keyrings/stripe.gpg && echo \"deb [signed-by=/usr/share/keyrings/stripe.gpg] https://packages.stripe.dev/stripe-cli-debian-local stable main\" | sudo tee /etc/apt/sources.list.d/stripe.list && sudo apt update && sudo apt install stripe -y"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "sentry-cli"
+            id sentry-cli
             name "Sentry CLI"
             description "Manage Sentry releases and debug files."
-            categories "devops" "monitoring"
+            categories devops monitoring
             homepage "https://docs.sentry.io/cli/"
             docs "https://docs.sentry.io/cli/installation/"
             verifyCommand "sentry-cli --version"
-            launchCommand "sentry-cli"
+            launchCommand sentry-cli
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#sentry-cli"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "default/npm-global"
@@ -1000,16 +959,15 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
             id "1password-cli"
             name "1Password CLI"
             description "Access 1Password secrets from scripts and CI."
-            categories "secrets" "security" "devops"
+            categories secrets security devops
             homepage "https://developer.1password.com/docs/cli/"
             docs "https://developer.1password.com/docs/cli/get-started/"
             verifyCommand "op --version"
-            launchCommand "op"
+            launchCommand op
             install {
                 method {
                     context "macos/homebrew"
@@ -1021,16 +979,15 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "tailscale"
+            id tailscale
             name "Tailscale CLI"
             description "WireGuard-based mesh VPN client."
-            categories "networking" "security" "devops"
+            categories networking security devops
             homepage "https://tailscale.com"
             docs "https://tailscale.com/kb/1080/client"
             verifyCommand "tailscale version"
-            launchCommand "tailscale"
+            launchCommand tailscale
             install {
                 method {
                     context "macos/homebrew"
@@ -1043,35 +1000,34 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -fsSL https://tailscale.com/install.sh | sh"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "direnv"
-            name "direnv"
+            id direnv
+            name direnv
             description "Load and unload environment variables per directory."
-            categories "environment" "toolchain"
+            categories environment toolchain
             homepage "https://direnv.net"
             docs "https://direnv.net/docs/installation.html"
             verifyCommand "direnv version"
-            launchCommand "direnv"
+            launchCommand direnv
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#direnv"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
                     command "nix profile install nixpkgs#direnv"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "linux/guix/default"
                     command "guix install direnv"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1083,22 +1039,20 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── Additional databases & data ───────────────────────────────────
         tool {
-            id "planetscale"
+            id planetscale
             name "PlanetScale CLI"
             description "Manage PlanetScale databases and branches."
-            categories "database" "backend"
+            categories database backend
             homepage "https://planetscale.com"
             docs "https://planetscale.com/docs/reference/planetscale-cli"
             verifyCommand "pscale version"
-            launchCommand "pscale"
+            launchCommand pscale
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#pscale"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1107,20 +1061,19 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -fsSL https://github.com/planetscale/cli/releases/latest/download/pscale_$(uname -s)_$(uname -m).tar.gz | tar -xz && sudo mv pscale /usr/local/bin/"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "neonctl"
+            id neonctl
             name "Neon CLI"
             description "Manage Neon serverless Postgres projects."
-            categories "database" "backend"
+            categories database backend
             homepage "https://neon.tech"
             docs "https://neon.tech/docs/reference/neon-cli"
             verifyCommand "neonctl --version"
-            launchCommand "neonctl"
+            launchCommand neonctl
             install {
                 method {
                     context "default/npm-global"
@@ -1132,21 +1085,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "firebase"
+            id firebase
             name "Firebase CLI"
             description "Manage Firebase projects, hosting, and emulators."
-            categories "backend" "deployment" "serverless"
+            categories backend deployment serverless
             homepage "https://firebase.google.com"
             docs "https://firebase.google.com/docs/cli"
             verifyCommand "firebase --version"
-            launchCommand "firebase"
+            launchCommand firebase
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#firebase-tools"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "default/npm-global"
@@ -1158,16 +1110,15 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "prisma"
+            id prisma
             name "Prisma CLI"
             description "ORM toolkit and database migration CLI."
-            categories "database" "backend"
+            categories database backend
             homepage "https://www.prisma.io"
             docs "https://www.prisma.io/docs/orm/tools/prisma-cli"
             verifyCommand "prisma --version"
-            launchCommand "prisma"
+            launchCommand prisma
             install {
                 method {
                     context "default/npm-global"
@@ -1176,25 +1127,24 @@ cliToolsCatalog {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#prisma"
-                    mutable false
+                    mutable #false
                 }
             }
         }
-
         tool {
-            id "mongosh"
+            id mongosh
             name "MongoDB Shell"
             description "Interactive shell for MongoDB."
-            categories "database" "backend"
+            categories database backend
             homepage "https://www.mongodb.com/products/shell"
             docs "https://www.mongodb.com/docs/mongodb-shell/"
             verifyCommand "mongosh --version"
-            launchCommand "mongosh"
+            launchCommand mongosh
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#mongosh"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1203,25 +1153,24 @@ cliToolsCatalog {
                 method {
                     context "linux/debian/default"
                     command "curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor && echo \"deb [ signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse\" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list && sudo apt update && sudo apt install -y mongodb-mongosh"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "psql"
+            id psql
             name "PostgreSQL Client"
             description "psql and libpq client tools for PostgreSQL."
-            categories "database" "backend"
+            categories database backend
             homepage "https://www.postgresql.org"
             docs "https://www.postgresql.org/docs/current/app-psql.html"
             verifyCommand "psql --version"
-            launchCommand "psql"
+            launchCommand psql
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#postgresql"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1237,22 +1186,20 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── IaC & automation (extended) ───────────────────────────────────
         tool {
-            id "terraform"
-            name "Terraform"
+            id terraform
+            name Terraform
             description "HashiCorp infrastructure as code tool."
-            categories "iac" "devops" "cloud"
+            categories iac devops cloud
             homepage "https://www.terraform.io"
             docs "https://developer.hashicorp.com/terraform/tutorials"
             verifyCommand "terraform version"
-            launchCommand "terraform"
+            launchCommand terraform
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#terraform"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1268,21 +1215,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "pulumi"
+            id pulumi
             name "Pulumi CLI"
             description "Infrastructure as code using general-purpose languages."
-            categories "iac" "devops" "cloud"
+            categories iac devops cloud
             homepage "https://www.pulumi.com"
             docs "https://www.pulumi.com/docs/install/"
             verifyCommand "pulumi version"
-            launchCommand "pulumi"
+            launchCommand pulumi
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#pulumi-bin"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "default/curl-script"
@@ -1298,21 +1244,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "ansible"
-            name "Ansible"
+            id ansible
+            name Ansible
             description "Agentless configuration management and automation."
-            categories "devops" "iac" "automation"
+            categories devops iac automation
             homepage "https://www.ansible.com"
             docs "https://docs.ansible.com/ansible/latest/installation_guide/"
             verifyCommand "ansible --version"
-            launchCommand "ansible"
+            launchCommand ansible
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#ansible"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1328,21 +1273,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "vault"
+            id vault
             name "HashiCorp Vault CLI"
             description "Secrets management CLI for HashiCorp Vault."
-            categories "secrets" "security" "devops"
+            categories secrets security devops
             homepage "https://www.vaultproject.io"
             docs "https://developer.hashicorp.com/vault/docs/install"
             verifyCommand "vault version"
-            launchCommand "vault"
+            launchCommand vault
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#vault"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1354,22 +1298,20 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── Networking & local dev ──────────────────────────────────────────
         tool {
-            id "ngrok"
-            name "ngrok"
+            id ngrok
+            name ngrok
             description "Expose local servers to the internet securely."
-            categories "networking" "development" "api"
+            categories networking development api
             homepage "https://ngrok.com"
             docs "https://ngrok.com/docs/getting-started/"
             verifyCommand "ngrok version"
-            launchCommand "ngrok"
+            launchCommand ngrok
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#ngrok"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1382,25 +1324,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -sSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo \"deb https://ngrok-agent.s3.amazonaws.com buster main\" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt update && sudo apt install ngrok -y"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "cloudflared"
-            name "cloudflared"
+            id cloudflared
+            name cloudflared
             description "Cloudflare tunnel client for secure local exposure."
-            categories "networking" "edge" "development"
+            categories networking edge development
             homepage "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/"
             docs "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/"
             verifyCommand "cloudflared --version"
-            launchCommand "cloudflared"
+            launchCommand cloudflared
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#cloudflared"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1412,16 +1353,15 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "localstack"
+            id localstack
             name "LocalStack CLI"
             description "Local AWS cloud stack emulator CLI."
-            categories "cloud" "development" "backend"
+            categories cloud development backend
             homepage "https://localstack.cloud"
             docs "https://docs.localstack.cloud/getting-started/installation/"
             verifyCommand "localstack --version"
-            launchCommand "localstack"
+            launchCommand localstack
             install {
                 method {
                     context "default/pnpm-dlx"
@@ -1433,22 +1373,20 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── CI & secrets ────────────────────────────────────────────────────
         tool {
-            id "act"
-            name "act"
+            id act
+            name act
             description "Run GitHub Actions locally."
-            categories "devops" "ci" "git"
+            categories devops ci git
             homepage "https://github.com/nektos/act"
             docs "https://nektosact.com"
             verifyCommand "act --version"
-            launchCommand "act"
+            launchCommand act
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#act"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1460,21 +1398,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "cosign"
-            name "cosign"
+            id cosign
+            name cosign
             description "Container and artifact signing (Sigstore)."
-            categories "security" "devops" "containers"
+            categories security devops containers
             homepage "https://docs.sigstore.dev/cosign/overview/"
             docs "https://docs.sigstore.dev/cosign/system_installation/"
             verifyCommand "cosign version"
-            launchCommand "cosign"
+            launchCommand cosign
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#cosign"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1483,20 +1420,19 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -O -L https://github.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64 && sudo mv cosign-linux-amd64 /usr/local/bin/cosign && sudo chmod +x /usr/local/bin/cosign"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "doppler"
+            id doppler
             name "Doppler CLI"
             description "Sync secrets and environment variables across teams."
-            categories "secrets" "security" "devops"
+            categories secrets security devops
             homepage "https://www.doppler.com"
             docs "https://docs.doppler.com/docs/install-cli"
             verifyCommand "doppler --version"
-            launchCommand "doppler"
+            launchCommand doppler
             install {
                 method {
                     context "macos/homebrew"
@@ -1509,26 +1445,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "curl -Ls --tlsv1.2 --proto \"=https\" --retry 3 https://cli.doppler.com/install.sh | sudo sh"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
-        // ── Task runners & utilities ────────────────────────────────────────
         tool {
-            id "just"
-            name "just"
+            id just
+            name just
             description "Command runner for project-specific recipes."
-            categories "utility" "automation" "development"
+            categories utility automation development
             homepage "https://just.systems"
             docs "https://just.systems/man/en/"
             verifyCommand "just --version"
-            launchCommand "just"
+            launchCommand just
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#just"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1544,21 +1478,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "task"
+            id task
             name "Task (go-task)"
             description "Task runner / build tool alternative to Make."
-            categories "utility" "automation" "development"
+            categories utility automation development
             homepage "https://taskfile.dev"
             docs "https://taskfile.dev/docs/installation/"
             verifyCommand "task --version"
-            launchCommand "task"
+            launchCommand task
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#go-task"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1567,25 +1500,24 @@ cliToolsCatalog {
                 method {
                     context "default/curl-script"
                     command "sh -c \"$(curl --location https://taskfile.dev/install.sh)\" -- -d -b /usr/local/bin"
-                    fallback true
+                    fallback #true
                 }
             }
         }
-
         tool {
-            id "mkcert"
-            name "mkcert"
+            id mkcert
+            name mkcert
             description "Create locally trusted development certificates."
-            categories "security" "development" "utility"
+            categories security development utility
             homepage "https://github.com/FiloSottile/mkcert"
             docs "https://github.com/FiloSottile/mkcert#installation"
             verifyCommand "mkcert -version"
-            launchCommand "mkcert"
+            launchCommand mkcert
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#mkcert"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1597,16 +1529,15 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "fx"
-            name "fx"
+            id fx
+            name fx
             description "Terminal JSON viewer and processor."
-            categories "utility" "data" "development"
+            categories utility data development
             homepage "https://fx.wtf"
             docs "https://fx.wtf/docs/"
             verifyCommand "fx --version"
-            launchCommand "fx"
+            launchCommand fx
             install {
                 method {
                     context "default/npm-global"
@@ -1615,20 +1546,19 @@ cliToolsCatalog {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#fx"
-                    mutable false
+                    mutable #false
                 }
             }
         }
-
         tool {
-            id "render"
+            id render
             name "Render CLI"
             description "Manage Render.com services and deployments."
-            categories "deployment" "hosting" "backend"
+            categories deployment hosting backend
             homepage "https://render.com"
             docs "https://render.com/docs/cli"
             verifyCommand "render --version"
-            launchCommand "render"
+            launchCommand render
             install {
                 method {
                     context "default/npm-global"
@@ -1640,21 +1570,20 @@ cliToolsCatalog {
                 }
             }
         }
-
         tool {
-            id "hcloud"
+            id hcloud
             name "Hetzner Cloud CLI"
             description "Manage Hetzner Cloud servers and resources."
-            categories "cloud" "devops"
+            categories cloud devops
             homepage "https://www.hetzner.com/cloud"
             docs "https://github.com/hetznercloud/cli"
             verifyCommand "hcloud version"
-            launchCommand "hcloud"
+            launchCommand hcloud
             install {
                 method {
                     context "linux/nix/default"
                     command "nix profile install nixpkgs#hcloud"
-                    mutable false
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
@@ -1666,212 +1595,202 @@ cliToolsCatalog {
                 }
             }
         }
-
-        // ── Developer fonts (OS install; not a PATH binary) ───────────────
         tool {
-            id "cascadia-mono"
+            id cascadia-mono
             name "Cascadia Mono"
             description "Microsoft OFL mono without ligatures. DevCentr Appearance default."
-            categories "font" "typography"
+            categories font typography
             homepage "https://github.com/microsoft/cascadia-code"
             docs "https://github.com/microsoft/cascadia-code"
             install {
                 method {
                     context "linux/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#cascadia-code"
-                    mutable false
+                    command nix profile install "nixpkgs#cascadia-code"
+                    mutable #false
                     auditNote "nixpkgs cascadia-code includes Cascadia Mono."
                 }
                 method {
                     context "macos/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#cascadia-code"
-                    mutable false
+                    command nix profile install "nixpkgs#cascadia-code"
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
-                    command "brew" "install" "--cask" "font-cascadia-mono"
+                    command brew install --cask font-cascadia-mono
                 }
                 method {
                     context "windows/choco"
-                    command "choco" "install" "cascadiacode" "-y"
+                    command choco install cascadiacode -y
                     auditNote "Chocolatey cascadiacode; prefer the Mono cut in the host. Cascadia often already ships with Windows Terminal."
                 }
             }
         }
-
         tool {
-            id "jetbrains-mono"
+            id jetbrains-mono
             name "JetBrains Mono"
             description "OFL coding mono. DevCentr Appearance supported alternate."
-            categories "font" "typography"
+            categories font typography
             homepage "https://www.jetbrains.com/lp/mono/"
             docs "https://github.com/JetBrains/JetBrainsMono"
             install {
                 method {
                     context "linux/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#jetbrains-mono"
-                    mutable false
+                    command nix profile install "nixpkgs#jetbrains-mono"
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#jetbrains-mono"
-                    mutable false
+                    command nix profile install "nixpkgs#jetbrains-mono"
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
-                    command "brew" "install" "--cask" "font-jetbrains-mono"
+                    command brew install --cask font-jetbrains-mono
                 }
                 method {
                     context "windows/choco"
-                    command "choco" "install" "jetbrainsmono" "-y"
+                    command choco install jetbrainsmono -y
                 }
             }
         }
-
         tool {
-            id "fira-code"
+            id fira-code
             name "Fira Code"
             description "OFL ligature-first coding mono. Not the DevCentr terminal default."
-            categories "font" "typography"
+            categories font typography
             homepage "https://github.com/tonsky/FiraCode"
             docs "https://github.com/tonsky/FiraCode"
             install {
                 method {
                     context "linux/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#fira-code"
-                    mutable false
+                    command nix profile install "nixpkgs#fira-code"
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#fira-code"
-                    mutable false
+                    command nix profile install "nixpkgs#fira-code"
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
-                    command "brew" "install" "--cask" "font-fira-code"
+                    command brew install --cask font-fira-code
                 }
                 method {
                     context "windows/choco"
-                    command "choco" "install" "firacode" "-y"
+                    command choco install firacode -y
                 }
             }
         }
-
         tool {
-            id "iosevka"
-            name "Iosevka"
+            id iosevka
+            name Iosevka
             description "Parametric OFL mono. Not the DevCentr terminal default."
-            categories "font" "typography"
+            categories font typography
             homepage "https://typeof.net/Iosevka/"
             docs "https://github.com/be5invis/Iosevka"
             install {
                 method {
                     context "linux/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#iosevka"
-                    mutable false
+                    command nix profile install "nixpkgs#iosevka"
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#iosevka"
-                    mutable false
+                    command nix profile install "nixpkgs#iosevka"
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
-                    command "brew" "install" "--cask" "font-iosevka"
+                    command brew install --cask font-iosevka
                 }
             }
         }
-
         tool {
-            id "monaspace"
+            id monaspace
             name "GitHub Monaspace"
             description "GitHub Next OFL coding superfamily."
-            categories "font" "typography"
+            categories font typography
             homepage "https://monaspace.githubnext.com/"
             docs "https://github.com/githubnext/monaspace"
             install {
                 method {
                     context "macos/homebrew"
-                    command "brew" "install" "--cask" "font-monaspace"
+                    command brew install --cask font-monaspace
                 }
             }
         }
-
         tool {
-            id "nerd-fonts-jetbrains-mono"
+            id nerd-fonts-jetbrains-mono
             name "JetBrains Mono Nerd Font"
             description "Nerd Fonts patch of JetBrains Mono (CLI glyphs). Reserved-name patch, not a new foundry."
-            categories "font" "typography"
+            categories font typography
             homepage "https://www.nerdfonts.com/"
             docs "https://github.com/ryanoasis/nerd-fonts"
             install {
                 method {
                     context "linux/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#nerd-fonts.jetbrains-mono"
-                    mutable false
+                    command nix profile install "nixpkgs#nerd-fonts.jetbrains-mono"
+                    mutable #false
                 }
                 method {
                     context "macos/nix/default"
-                    command "nix" "profile" "install" "nixpkgs#nerd-fonts.jetbrains-mono"
-                    mutable false
+                    command nix profile install "nixpkgs#nerd-fonts.jetbrains-mono"
+                    mutable #false
                 }
                 method {
                     context "macos/homebrew"
-                    command "brew" "install" "--cask" "font-jetbrains-mono-nerd-font"
+                    command brew install --cask font-jetbrains-mono-nerd-font
                 }
                 method {
                     context "windows/winget"
-                    command "winget" "install" "--id" "DEVCOM.JetBrainsMonoNerdFont" "-e"
+                    command winget install --id DEVCOM.JetBrainsMonoNerdFont -e
                     auditNote "Community WiX installer on winget, not an official JetBrains package."
                 }
             }
         }
-
-        // ── Dev-Centr workstation tools ───────────────────────────────────
         tool {
-            id "hive-watch"
+            id hive-watch
             name "Hive Watch"
             description "Daemon + tray HUD: fetch git remotes across CODE_ROOT, stamp machine.md, reduce agent fetch duty."
-            categories "devcentr" "git" "agent" "daemon"
+            categories devcentr git agent daemon
             homepage "https://github.com/dev-centr/hive-watch"
             docs "https://github.com/dev-centr/hive-watch#readme"
             verifyCommand "hive-watch-ui --version"
-            launchCommand "hive-watch-ui"
+            launchCommand hive-watch-ui
             install {
                 method {
                     context "windows/pwsh-script"
-                    runtime "pwsh"
+                    runtime pwsh
                     command "irm https://github.com/dev-centr/hive-watch/releases/latest/download/hive-watch-windows-setup.exe -OutFile $env:TEMP\\hive-watch-setup.exe; Start-Process -Wait $env:TEMP\\hive-watch-setup.exe"
                     auditNote "Download latest Windows NSIS installer from GitHub Releases."
                 }
                 method {
                     context "macos/curl-script"
-                    runtime "bash"
+                    runtime bash
                     command "curl -fsSL -o /tmp/hive-watch.dmg https://github.com/dev-centr/hive-watch/releases/latest/download/Hive%20Watch-0.1.0.dmg && open /tmp/hive-watch.dmg"
                     auditNote "Mount DMG and drag Hive Watch to Applications."
                 }
                 method {
                     context "linux/curl-script"
-                    runtime "bash"
+                    runtime bash
                     command "curl -fsSL -o /tmp/hive-watch.AppImage https://github.com/dev-centr/hive-watch/releases/latest/download/Hive%20Watch-0.1.0.AppImage && chmod +x /tmp/hive-watch.AppImage && mv /tmp/hive-watch.AppImage $HOME/.local/bin/hive-watch.AppImage"
                     auditNote "AppImage path may vary by release asset name."
                 }
             }
         }
-
         tool {
-            id "rules-manager"
+            id rules-manager
             name "Rules Manager"
             description "Compose and watch agent-rules (rulesd daemon + tray). Pairs with hive-watch for remotes vs rules layers."
-            categories "devcentr" "agent" "daemon"
+            categories devcentr agent daemon
             homepage "https://github.com/dev-centr/rules-manager"
             docs "https://github.com/dev-centr/rules-manager#readme"
             verifyCommand "rulesd --version"
-            launchCommand "rules-manager-ui"
+            launchCommand rules-manager-ui
             install {
                 method {
                     context "default/git-clone"
-                    command "git" "clone" "https://github.com/dev-centr/rules-manager.git" "{code_root}/github.com/dev-centr/rules-manager"
+                    command git clone "https://github.com/dev-centr/rules-manager.git" "{code_root}/github.com/dev-centr/rules-manager"
                     auditNote "Build rulesd (dub) and ui (pnpm) locally until release installers ship."
                 }
             }

@@ -3,7 +3,7 @@
   "meta": {
     "id": "dev-centr/equivalence-rules-cli",
     "defaultBranch": "main",
-    "catalogFile": "catalog/tools.sdl",
+    "catalogFile": "catalog/tools.kdl",
     "equivalenceDomain": "cli"
   },
   "contexts": [
@@ -13,6 +13,7 @@
       "family": "windows",
       "packageManager": "winget",
       "format": "winget",
+      "mutable": true,
       "detect": "where winget"
     },
     {
@@ -21,6 +22,7 @@
       "family": "windows",
       "packageManager": "scoop",
       "format": "scoop",
+      "mutable": true,
       "detect": "where scoop"
     },
     {
@@ -29,6 +31,7 @@
       "family": "windows",
       "packageManager": "choco",
       "format": "choco",
+      "mutable": true,
       "detect": "where choco"
     },
     {
@@ -37,6 +40,7 @@
       "family": "macos",
       "packageManager": "homebrew",
       "format": "brew",
+      "mutable": true,
       "detect": "which brew"
     },
     {
@@ -45,6 +49,7 @@
       "family": "macos",
       "packageManager": "nix",
       "format": "nix",
+      "mutable": false,
       "detect": "which nix"
     },
     {
@@ -53,6 +58,7 @@
       "family": "linux",
       "packageManager": "apt",
       "format": "deb",
+      "mutable": true,
       "detect": "which apt-get"
     },
     {
@@ -61,6 +67,7 @@
       "family": "linux",
       "packageManager": "apt",
       "format": "deb",
+      "mutable": true,
       "inherits": "linux/debian/default"
     },
     {
@@ -69,6 +76,7 @@
       "family": "linux",
       "packageManager": "dnf",
       "format": "rpm",
+      "mutable": true,
       "detect": "which dnf"
     },
     {
@@ -77,6 +85,7 @@
       "family": "linux",
       "packageManager": "pacman",
       "format": "pacman",
+      "mutable": true,
       "detect": "which pacman"
     },
     {
@@ -85,6 +94,7 @@
       "family": "linux",
       "packageManager": "apk",
       "format": "apk",
+      "mutable": true,
       "detect": "which apk"
     },
     {
@@ -93,6 +103,7 @@
       "family": "linux",
       "packageManager": "nix",
       "format": "nix",
+      "mutable": false,
       "detect": "which nix"
     },
     {
@@ -101,6 +112,7 @@
       "family": "linux",
       "packageManager": "guix",
       "format": "guix",
+      "mutable": false,
       "detect": "which guix"
     },
     {
@@ -109,6 +121,7 @@
       "family": "linux",
       "packageManager": "homebrew",
       "format": "brew",
+      "mutable": true,
       "detect": "which brew"
     },
     {
@@ -117,6 +130,7 @@
       "family": "cross",
       "packageManager": "npm",
       "format": "npm",
+      "mutable": true,
       "detect": "which npm"
     },
     {
@@ -125,6 +139,7 @@
       "family": "cross",
       "packageManager": "pnpm",
       "format": "pnpm",
+      "mutable": true,
       "detect": "which pnpm"
     },
     {
@@ -132,7 +147,8 @@
       "label": "Official install script (curl)",
       "family": "cross",
       "packageManager": "script",
-      "format": "script"
+      "format": "script",
+      "mutable": true
     },
     {
       "id": "default/git-clone",
@@ -140,6 +156,7 @@
       "family": "cross",
       "packageManager": "git",
       "format": "script",
+      "mutable": true,
       "detect": "which git"
     },
     {
@@ -148,6 +165,7 @@
       "family": "windows",
       "packageManager": "script",
       "format": "script",
+      "mutable": true,
       "detect": "where pwsh"
     },
     {
@@ -155,14 +173,16 @@
       "label": "macOS (curl script)",
       "family": "macos",
       "packageManager": "script",
-      "format": "script"
+      "format": "script",
+      "mutable": true
     },
     {
       "id": "linux/curl-script",
       "label": "Linux (curl script)",
       "family": "linux",
       "packageManager": "script",
-      "format": "script"
+      "format": "script",
+      "mutable": true
     }
   ],
   "tools": [
@@ -183,11 +203,13 @@
         {
           "context": "linux/nix/default",
           "command": "nix profile install nixpkgs#turso-cli",
+          "mutable": false,
           "auditNote": "Immutable Nix profile install for turso-cli."
         },
         {
           "context": "macos/nix/default",
-          "command": "nix profile install nixpkgs#turso-cli"
+          "command": "nix profile install nixpkgs#turso-cli",
+          "mutable": false
         },
         {
           "context": "windows/winget",
@@ -205,6 +227,7 @@
         {
           "context": "default/curl-script",
           "command": "curl -sSfL https://get.turso.tech/install.sh | bash",
+          "fallback": true,
           "auditNote": "Official Turso install script."
         }
       ]
@@ -235,6 +258,7 @@
         {
           "context": "macos/homebrew",
           "command": "npm install -g convex",
+          "fallback": true,
           "auditNote": "Convex via npm; no native brew formula."
         }
       ]
@@ -255,11 +279,13 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#supabase-cli"
+          "command": "nix profile install nixpkgs#supabase-cli",
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
-          "command": "nix profile install nixpkgs#supabase-cli"
+          "command": "nix profile install nixpkgs#supabase-cli",
+          "mutable": false
         },
         {
           "context": "windows/scoop",
@@ -271,7 +297,8 @@
         },
         {
           "context": "default/npm-global",
-          "command": "npm install -g supabase"
+          "command": "npm install -g supabase",
+          "fallback": true
         }
       ]
     },
@@ -291,11 +318,13 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#vercel-cli"
+          "command": "nix profile install nixpkgs#vercel-cli",
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
-          "command": "nix profile install nixpkgs#vercel-cli"
+          "command": "nix profile install nixpkgs#vercel-cli",
+          "mutable": false
         },
         {
           "context": "default/npm-global",
@@ -323,7 +352,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#netlify-cli"
+          "command": "nix profile install nixpkgs#netlify-cli",
+          "mutable": false
         },
         {
           "context": "default/npm-global",
@@ -347,7 +377,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#flyctl"
+          "command": "nix profile install nixpkgs#flyctl",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -359,7 +390,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -L https://fly.io/install.sh | sh"
+          "command": "curl -L https://fly.io/install.sh | sh",
+          "fallback": true
         }
       ]
     },
@@ -422,11 +454,13 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#gh"
+          "command": "nix profile install nixpkgs#gh",
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
-          "command": "nix profile install nixpkgs#gh"
+          "command": "nix profile install nixpkgs#gh",
+          "mutable": false
         },
         {
           "context": "windows/winget",
@@ -466,7 +500,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#glab"
+          "command": "nix profile install nixpkgs#glab",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -482,7 +517,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -s https://raw.githubusercontent.com/gitlab-org/cli/main/scripts/install.sh | sudo bash"
+          "command": "curl -s https://raw.githubusercontent.com/gitlab-org/cli/main/scripts/install.sh | sudo bash",
+          "fallback": true
         }
       ]
     },
@@ -502,7 +538,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#awscli2"
+          "command": "nix profile install nixpkgs#awscli2",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -533,7 +570,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#google-cloud-sdk"
+          "command": "nix profile install nixpkgs#google-cloud-sdk",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -541,7 +579,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz && tar -xf google-cloud-cli-linux-x86_64.tar.gz && ./google-cloud-sdk/install.sh --quiet"
+          "command": "curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz && tar -xf google-cloud-cli-linux-x86_64.tar.gz && ./google-cloud-sdk/install.sh --quiet",
+          "fallback": true
         }
       ]
     },
@@ -560,7 +599,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#azure-cli"
+          "command": "nix profile install nixpkgs#azure-cli",
+          "mutable": false
         },
         {
           "context": "windows/winget",
@@ -591,7 +631,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#doctl"
+          "command": "nix profile install nixpkgs#doctl",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -619,6 +660,7 @@
         {
           "context": "linux/nix/default",
           "command": "nix profile install nixpkgs#docker",
+          "mutable": false,
           "auditNote": "Nix docker CLI only; Docker daemon may need separate setup."
         },
         {
@@ -650,7 +692,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#podman"
+          "command": "nix profile install nixpkgs#podman",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -681,7 +724,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#kubectl"
+          "command": "nix profile install nixpkgs#kubectl",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -708,7 +752,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#kubernetes-helm"
+          "command": "nix profile install nixpkgs#kubernetes-helm",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -716,7 +761,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash"
+          "command": "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash",
+          "fallback": true
         }
       ]
     },
@@ -736,7 +782,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#opentofu"
+          "command": "nix profile install nixpkgs#opentofu",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -748,7 +795,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -Lo /tmp/tofu_install.sh https://get.opentofu.org/install/opentofu.sh && sh /tmp/tofu_install.sh"
+          "command": "curl -Lo /tmp/tofu_install.sh https://get.opentofu.org/install/opentofu.sh && sh /tmp/tofu_install.sh",
+          "fallback": true
         }
       ]
     },
@@ -792,7 +840,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#mise"
+          "command": "nix profile install nixpkgs#mise",
+          "mutable": false
         },
         {
           "context": "default/curl-script",
@@ -823,7 +872,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#uv"
+          "command": "nix profile install nixpkgs#uv",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -835,7 +885,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -LsSf https://astral.sh/uv/install.sh | sh"
+          "command": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+          "fallback": true
         }
       ]
     },
@@ -854,7 +905,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#deno"
+          "command": "nix profile install nixpkgs#deno",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -882,7 +934,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#bun"
+          "command": "nix profile install nixpkgs#bun",
+          "mutable": false
         },
         {
           "context": "default/curl-script",
@@ -909,7 +962,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#jq"
+          "command": "nix profile install nixpkgs#jq",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -941,7 +995,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#httpie"
+          "command": "nix profile install nixpkgs#httpie",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -949,7 +1004,8 @@
         },
         {
           "context": "default/pnpm-dlx",
-          "command": "pip install httpie"
+          "command": "pip install httpie",
+          "fallback": true
         }
       ]
     },
@@ -973,7 +1029,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -s https://packages.stripe.dev/api/security/keypair/stripe-cli-gpg/public | gpg --dearmor | sudo tee /usr/share/keyrings/stripe.gpg && echo \"deb [signed-by=/usr/share/keyrings/stripe.gpg] https://packages.stripe.dev/stripe-cli-debian-local stable main\" | sudo tee /etc/apt/sources.list.d/stripe.list && sudo apt update && sudo apt install stripe -y"
+          "command": "curl -s https://packages.stripe.dev/api/security/keypair/stripe-cli-gpg/public | gpg --dearmor | sudo tee /usr/share/keyrings/stripe.gpg && echo \"deb [signed-by=/usr/share/keyrings/stripe.gpg] https://packages.stripe.dev/stripe-cli-debian-local stable main\" | sudo tee /etc/apt/sources.list.d/stripe.list && sudo apt update && sudo apt install stripe -y",
+          "fallback": true
         }
       ]
     },
@@ -992,7 +1049,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#sentry-cli"
+          "command": "nix profile install nixpkgs#sentry-cli",
+          "mutable": false
         },
         {
           "context": "default/npm-global",
@@ -1048,7 +1106,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -fsSL https://tailscale.com/install.sh | sh"
+          "command": "curl -fsSL https://tailscale.com/install.sh | sh",
+          "fallback": true
         }
       ]
     },
@@ -1067,15 +1126,18 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#direnv"
+          "command": "nix profile install nixpkgs#direnv",
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
-          "command": "nix profile install nixpkgs#direnv"
+          "command": "nix profile install nixpkgs#direnv",
+          "mutable": false
         },
         {
           "context": "linux/guix/default",
-          "command": "guix install direnv"
+          "command": "guix install direnv",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1102,7 +1164,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#pscale"
+          "command": "nix profile install nixpkgs#pscale",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1110,7 +1173,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -fsSL https://github.com/planetscale/cli/releases/latest/download/pscale_$(uname -s)_$(uname -m).tar.gz | tar -xz && sudo mv pscale /usr/local/bin/"
+          "command": "curl -fsSL https://github.com/planetscale/cli/releases/latest/download/pscale_$(uname -s)_$(uname -m).tar.gz | tar -xz && sudo mv pscale /usr/local/bin/",
+          "fallback": true
         }
       ]
     },
@@ -1153,7 +1217,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#firebase-tools"
+          "command": "nix profile install nixpkgs#firebase-tools",
+          "mutable": false
         },
         {
           "context": "default/npm-global",
@@ -1184,7 +1249,8 @@
         },
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#prisma"
+          "command": "nix profile install nixpkgs#prisma",
+          "mutable": false
         }
       ]
     },
@@ -1203,7 +1269,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#mongosh"
+          "command": "nix profile install nixpkgs#mongosh",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1211,7 +1278,8 @@
         },
         {
           "context": "linux/debian/default",
-          "command": "curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor && echo \"deb [ signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse\" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list && sudo apt update && sudo apt install -y mongodb-mongosh"
+          "command": "curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor && echo \"deb [ signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse\" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list && sudo apt update && sudo apt install -y mongodb-mongosh",
+          "fallback": true
         }
       ]
     },
@@ -1230,7 +1298,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#postgresql"
+          "command": "nix profile install nixpkgs#postgresql",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1262,7 +1331,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#terraform"
+          "command": "nix profile install nixpkgs#terraform",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1294,7 +1364,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#pulumi-bin"
+          "command": "nix profile install nixpkgs#pulumi-bin",
+          "mutable": false
         },
         {
           "context": "default/curl-script",
@@ -1326,7 +1397,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#ansible"
+          "command": "nix profile install nixpkgs#ansible",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1358,7 +1430,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#vault"
+          "command": "nix profile install nixpkgs#vault",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1386,7 +1459,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#ngrok"
+          "command": "nix profile install nixpkgs#ngrok",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1398,7 +1472,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -sSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo \"deb https://ngrok-agent.s3.amazonaws.com buster main\" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt update && sudo apt install ngrok -y"
+          "command": "curl -sSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo \"deb https://ngrok-agent.s3.amazonaws.com buster main\" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt update && sudo apt install ngrok -y",
+          "fallback": true
         }
       ]
     },
@@ -1418,7 +1493,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#cloudflared"
+          "command": "nix profile install nixpkgs#cloudflared",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1470,7 +1546,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#act"
+          "command": "nix profile install nixpkgs#act",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1498,7 +1575,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#cosign"
+          "command": "nix profile install nixpkgs#cosign",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1506,7 +1584,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -O -L https://github.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64 && sudo mv cosign-linux-amd64 /usr/local/bin/cosign && sudo chmod +x /usr/local/bin/cosign"
+          "command": "curl -O -L https://github.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64 && sudo mv cosign-linux-amd64 /usr/local/bin/cosign && sudo chmod +x /usr/local/bin/cosign",
+          "fallback": true
         }
       ]
     },
@@ -1534,7 +1613,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "curl -Ls --tlsv1.2 --proto \"=https\" --retry 3 https://cli.doppler.com/install.sh | sudo sh"
+          "command": "curl -Ls --tlsv1.2 --proto \"=https\" --retry 3 https://cli.doppler.com/install.sh | sudo sh",
+          "fallback": true
         }
       ]
     },
@@ -1554,7 +1634,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#just"
+          "command": "nix profile install nixpkgs#just",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1586,7 +1667,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#go-task"
+          "command": "nix profile install nixpkgs#go-task",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1594,7 +1676,8 @@
         },
         {
           "context": "default/curl-script",
-          "command": "sh -c \"$(curl --location https://taskfile.dev/install.sh)\" -- -d -b /usr/local/bin"
+          "command": "sh -c \"$(curl --location https://taskfile.dev/install.sh)\" -- -d -b /usr/local/bin",
+          "fallback": true
         }
       ]
     },
@@ -1614,7 +1697,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#mkcert"
+          "command": "nix profile install nixpkgs#mkcert",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1646,7 +1730,8 @@
         },
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#fx"
+          "command": "nix profile install nixpkgs#fx",
+          "mutable": false
         }
       ]
     },
@@ -1689,7 +1774,8 @@
       "install": [
         {
           "context": "linux/nix/default",
-          "command": "nix profile install nixpkgs#hcloud"
+          "command": "nix profile install nixpkgs#hcloud",
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1720,6 +1806,7 @@
             "install",
             "nixpkgs#cascadia-code"
           ],
+          "mutable": false,
           "auditNote": "nixpkgs cascadia-code includes Cascadia Mono."
         },
         {
@@ -1729,7 +1816,8 @@
             "profile",
             "install",
             "nixpkgs#cascadia-code"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1770,7 +1858,8 @@
             "profile",
             "install",
             "nixpkgs#jetbrains-mono"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
@@ -1779,7 +1868,8 @@
             "profile",
             "install",
             "nixpkgs#jetbrains-mono"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1819,7 +1909,8 @@
             "profile",
             "install",
             "nixpkgs#fira-code"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
@@ -1828,7 +1919,8 @@
             "profile",
             "install",
             "nixpkgs#fira-code"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1868,7 +1960,8 @@
             "profile",
             "install",
             "nixpkgs#iosevka"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
@@ -1877,7 +1970,8 @@
             "profile",
             "install",
             "nixpkgs#iosevka"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1930,7 +2024,8 @@
             "profile",
             "install",
             "nixpkgs#nerd-fonts.jetbrains-mono"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/nix/default",
@@ -1939,7 +2034,8 @@
             "profile",
             "install",
             "nixpkgs#nerd-fonts.jetbrains-mono"
-          ]
+          ],
+          "mutable": false
         },
         {
           "context": "macos/homebrew",
@@ -1981,7 +2077,7 @@
         {
           "context": "windows/pwsh-script",
           "runtime": "pwsh",
-          "command": "irm https://github.com/dev-centr/hive-watch/releases/latest/download/hive-watch-windows-setup.exe -OutFile $env:TEMP\\\\hive-watch-setup.exe; Start-Process -Wait $env:TEMP\\\\hive-watch-setup.exe",
+          "command": "irm https://github.com/dev-centr/hive-watch/releases/latest/download/hive-watch-windows-setup.exe -OutFile $env:TEMP\\hive-watch-setup.exe; Start-Process -Wait $env:TEMP\\hive-watch-setup.exe",
           "auditNote": "Download latest Windows NSIS installer from GitHub Releases."
         },
         {

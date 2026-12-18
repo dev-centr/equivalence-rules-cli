@@ -2,7 +2,7 @@
   "name": "equivalence-rules-cli",
   "private": true,
   "scripts": {
-    "compile": "node scripts/compile-sdl.mjs"
+    "compile": "node scripts/compile-kdl.mjs"
   },
   "packageManager": "pnpm@10.28.1"
 }
