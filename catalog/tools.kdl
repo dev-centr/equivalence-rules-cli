@@ -1996,5 +1996,51 @@ cliToolsCatalog {
                 }
             }
         }
+        tool {
+            id freecli-plush
+            name "Plus Shell"
+            description "Structured interactive shell from FreeCLI designed for context-linked terminal sessions."
+            categories freecli shell
+            homepage "https://freecli.org/"
+            docs "https://github.com/FreeCLI/plush#readme"
+            verifyCommand "plush --version"
+            launchCommand plush
+            install {
+                method {
+                    context "windows/winget"
+                    command winget install --id FreeCLI.Plush -e
+                    auditNote "Install FreeCLI Plush via WinGet."
+                }
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\plush-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/FreeCLI/plush/releases/latest/download/plush-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and silently install FreeCLI Plush Windows x64 installer from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-pkgpublish
+            name "PkgPublish"
+            description "Guided package publication dashboard and CLI for WinGet, Homebrew, and org release matrices."
+            categories devcentr packaging
+            homepage "https://github.com/dev-centr/pkgpublish"
+            docs "https://github.com/dev-centr/pkgpublish#readme"
+            verifyCommand "pkgpublish --version"
+            launchCommand pkgpublish
+            install {
+                method {
+                    context "windows/winget"
+                    command winget install --id DevCentr.PkgPublish -e
+                    auditNote "Install PkgPublish via WinGet."
+                }
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\PkgPublish-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/pkgpublish/releases/latest/download/PkgPublish-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and silently install PkgPublish Windows x64 NSIS installer from GitHub Releases."
+                }
+            }
+        }
     }
 }
