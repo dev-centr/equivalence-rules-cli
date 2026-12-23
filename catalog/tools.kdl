@@ -1780,18 +1780,219 @@ cliToolsCatalog {
         }
         tool {
             id rules-manager
-            name "Rules Manager"
+            name "Agent Rules Manager"
             description "Compose and watch agent-rules (rulesd daemon + tray). Pairs with hive-watch for remotes vs rules layers."
             categories devcentr agent daemon
-            homepage "https://github.com/dev-centr/rules-manager"
-            docs "https://github.com/dev-centr/rules-manager#readme"
+            homepage "https://github.com/dev-centr/agent-rules-manager"
+            docs "https://github.com/dev-centr/agent-rules-manager#readme"
             verifyCommand "rulesd --version"
             launchCommand rules-manager-ui
             install {
                 method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$u='https://github.com/dev-centr/agent-rules-manager/releases/latest/download/rulesd-windows.zip'; $z=\"$env:TEMP\\rulesd-windows.zip\"; $d=\"$env:LOCALAPPDATA\\Programs\\AgentRulesManager\"; Invoke-WebRequest -Uri $u -OutFile $z -UseBasicParsing; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Path $z -DestinationPath $d -Force"
+                    auditNote "Downloads and extracts latest rulesd-windows.zip release."
+                }
+                method {
+                    context "macos/curl-script"
+                    runtime bash
+                    command "curl -fsSL -o /tmp/rulesd-macos.tar.gz https://github.com/dev-centr/agent-rules-manager/releases/latest/download/rulesd-macos.tar.gz && tar -xzf /tmp/rulesd-macos.tar.gz -C $HOME/.local/bin"
+                    auditNote "Extracts latest rulesd macOS tarball."
+                }
+                method {
+                    context "linux/curl-script"
+                    runtime bash
+                    command "curl -fsSL -o /tmp/rulesd-linux.tar.gz https://github.com/dev-centr/agent-rules-manager/releases/latest/download/rulesd-linux.tar.gz && tar -xzf /tmp/rulesd-linux.tar.gz -C $HOME/.local/bin"
+                    auditNote "Extracts latest rulesd Linux tarball."
+                }
+            }
+        }
+        tool {
+            id devcentr-projects
+            name "Projects"
+            description "Three-column workspace browser for repositories and worktrees with automatic analysis and a context sidebar."
+            categories devcentr git
+            homepage "https://github.com/dev-centr/projects"
+            docs "https://github.com/dev-centr/projects#readme"
+            verifyCommand "DevCentrProjects --version"
+            launchCommand DevCentrProjects
+            install {
+                method {
                     context "default/git-clone"
-                    command git clone "https://github.com/dev-centr/rules-manager.git" "{code_root}/github.com/dev-centr/rules-manager"
-                    auditNote "Build rulesd (dub) and ui (pnpm) locally until release installers ship."
+                    command git clone "https://github.com/dev-centr/projects.git" "{code_root}/github.com/dev-centr/projects"
+                    auditNote "Clone dev-centr/projects and run scripts/build-windows-installer.ps1 until tagged release assets ship."
+                }
+            }
+        }
+        tool {
+            id devcentr-vibrato
+            name "Vibrato"
+            description "AI and vibe-coding workspace: Rules Editor, Chat Search, Agent Task List, AI Config, and Extensions."
+            categories devcentr agent
+            homepage "https://github.com/dev-centr/vibrato"
+            docs "https://github.com/dev-centr/vibrato#readme"
+            verifyCommand "vibrato --version"
+            launchCommand vibrato
+            install {
+                method {
+                    context "windows/winget"
+                    command winget install --id DevCentr.Vibrato -e
+                    auditNote "Install DevCentr Vibrato via WinGet."
+                }
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\Vibrato-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/vibrato/releases/latest/download/Vibrato-0.4.0-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and silently install latest Windows x64 NSIS installer from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-meditation
+            name "Meditation"
+            description "Fast native Windows code and text editor with warm-resident launcher, mmap open, soft-wrap (Alt+Z), and lazy structural views."
+            categories devcentr editor
+            homepage "https://github.com/dev-centr/meditation"
+            docs "https://github.com/dev-centr/meditation#readme"
+            verifyCommand "meditation --version"
+            launchCommand meditation
+            install {
+                method {
+                    context "windows/winget"
+                    command winget install --id DevCentr.Meditation -e
+                    auditNote "Install Meditation via WinGet."
+                }
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\Meditation-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/meditation/releases/latest/download/Meditation-0.1.0-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and silently install Meditation Windows x64 NSIS installer from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-uniconfig
+            name "UniConfig"
+            description "Schema-driven Control Panel for config files that never grew a settings UI."
+            categories devcentr config
+            homepage "https://github.com/dev-centr/uniconfig"
+            docs "https://github.com/dev-centr/uniconfig#readme"
+            verifyCommand "uniconfig --version"
+            launchCommand uniconfig
+            install {
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\uniconfig-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/uniconfig/releases/latest/download/uniconfig-0.2.0-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and install UniConfig Config Panel Windows x64 setup from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-font-browser
+            name "Font Browser"
+            description "Inspect, compare, and install programming and UI fonts with live project detection."
+            categories devcentr font typography
+            homepage "https://github.com/dev-centr/font-browser"
+            docs "https://github.com/dev-centr/font-browser#readme"
+            verifyCommand "FontBrowser --version"
+            launchCommand FontBrowser
+            install {
+                method {
+                    context "default/git-clone"
+                    command git clone "https://github.com/dev-centr/font-browser.git" "{code_root}/github.com/dev-centr/font-browser"
+                    auditNote "Clone dev-centr/font-browser and build locally until release installers ship."
+                }
+            }
+        }
+        tool {
+            id devcentr-chat-atlas
+            name "Chat Atlas"
+            description "Hybrid FTS5 and chained vector search across AI coding harness and chat histories."
+            categories devcentr agent
+            homepage "https://github.com/dev-centr/chat-atlas"
+            docs "https://github.com/dev-centr/chat-atlas#readme"
+            verifyCommand "chat-atlas --version"
+            launchCommand "chat-atlas gui"
+            install {
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\ChatAtlas-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/chat-atlas/releases/latest/download/ChatAtlas-0.1.3-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and install Chat Atlas Windows x64 setup from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-rundock
+            name "Rundock"
+            description "Machine-wide dock for local dev servers, folder servers, GUI sessions, and transient CLI runs."
+            categories devcentr daemon
+            homepage "https://github.com/dev-centr/rundock"
+            docs "https://github.com/dev-centr/rundock#readme"
+            verifyCommand "rundock --version"
+            launchCommand rundock
+            install {
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\Rundock-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/rundock/releases/latest/download/Rundock_0.1.11_x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and install Rundock Windows x64 setup from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-pathman
+            name "Pathman"
+            description "Inspect and safely edit Windows PATH with overflow shim management and truncation repair."
+            categories devcentr shell
+            homepage "https://github.com/dev-centr/pathman"
+            docs "https://github.com/dev-centr/pathman#readme"
+            verifyCommand "pathman --version"
+            launchCommand pathman-gui
+            install {
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\PathmanGui-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/pathman/releases/latest/download/PathmanGui-0.6.0-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and install Pathman GUI Windows x64 setup from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-library-toolbox
+            name "Library Toolbox"
+            description "Browse developer libraries by ecosystem and shelf with PackageHub integration."
+            categories devcentr
+            homepage "https://github.com/dev-centr/library-toolbox"
+            docs "https://github.com/dev-centr/library-toolbox#readme"
+            verifyCommand "library-toolbox --version"
+            launchCommand library-toolbox
+            install {
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\LibraryToolbox-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/library-toolbox/releases/latest/download/LibraryToolbox-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and install Library Toolbox Windows x64 setup from GitHub Releases."
+                }
+            }
+        }
+        tool {
+            id devcentr-themed-svg-studio
+            name "Themed SVG Studio"
+            description "Native editor for semantic SVG themes, light/dark bindings, previews, and exports."
+            categories devcentr editor
+            homepage "https://github.com/dev-centr/themed-svg-studio"
+            docs "https://github.com/dev-centr/themed-svg-studio#readme"
+            verifyCommand "themed-svg-studio-cli --version"
+            launchCommand themed-svg-studio
+            install {
+                method {
+                    context "windows/pwsh-script"
+                    runtime pwsh
+                    command "$f=\"$env:TEMP\\themed-svg-studio-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/themed-svg-studio/releases/latest/download/themed-svg-studio-0.1.1-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'"
+                    auditNote "Download and install Themed SVG Studio Windows x64 setup from GitHub Releases."
                 }
             }
         }
