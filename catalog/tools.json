@@ -2429,6 +2429,44 @@
           "auditNote": "Download and silently install PkgPublish Windows x64 NSIS installer from GitHub Releases."
         }
       ]
+    },
+    {
+      "id": "devcentr-repodrive",
+      "name": "RepoDrive",
+      "description": "Virtual filesystem daemon, drive mounter, and desktop GUI for Git history, branches, worktrees, and forge repos.",
+      "categories": [
+        "devcentr",
+        "vcs",
+        "filesystem"
+      ],
+      "homepage": "https://github.com/dev-centr/repo-drive",
+      "docs": "https://docs.devcentr.org/repo-drive/",
+      "verifyCommand": "repodrive --version",
+      "launchCommand": "repodrive-gui",
+      "install": [
+        {
+          "context": "windows/winget",
+          "command": [
+            "winget",
+            "install",
+            "--id",
+            "DevCentr.RepoDrive",
+            "-e"
+          ],
+          "auditNote": "Install RepoDrive via WinGet."
+        },
+        {
+          "context": "windows/pwsh-script",
+          "runtime": "pwsh",
+          "command": "$f=\"$env:TEMP\\RepoDrive-setup.exe\"; Invoke-WebRequest -Uri 'https://github.com/dev-centr/repo-drive/releases/latest/download/RepoDrive-0.3.0-windows-x64-setup.exe' -OutFile $f -UseBasicParsing; Start-Process -Wait -FilePath $f -ArgumentList '/S'",
+          "auditNote": "Download and silently install RepoDrive Windows x64 NSIS installer from GitHub Releases."
+        },
+        {
+          "context": "macos/homebrew",
+          "command": "brew install dev-centr/tap/repodrive",
+          "auditNote": "Install RepoDrive via the DevCentr Homebrew tap."
+        }
+      ]
     }
   ]
 }
