@@ -2175,7 +2175,7 @@
             "DevCentr.Vibrato",
             "-e"
           ],
-          "auditNote": "Install DevCentr Vibrato via WinGet."
+          "auditNote": "Install Vibrato via WinGet."
         },
         {
           "context": "windows/pwsh-script",

@@ -1838,7 +1838,7 @@ cliToolsCatalog {
                 method {
                     context "windows/winget"
                     command winget install --id DevCentr.Vibrato -e
-                    auditNote "Install DevCentr Vibrato via WinGet."
+                    auditNote "Install Vibrato via WinGet."
                 }
                 method {
                     context "windows/pwsh-script"
